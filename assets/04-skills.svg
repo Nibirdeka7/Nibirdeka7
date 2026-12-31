@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="316" viewBox="0 0 860 316" role="img">
+  <title>Language Skills Proof Bars</title>
+  <desc>Animated bars showing Python, TypeScript, JavaScript, and C++ usage tied to public repositories and DSA.</desc>
+  <style>
+    @keyframes bar-sweep {
+      0% { transform: scaleX(0.68); opacity: 0.92; }
+      18%, 88% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(0.68); opacity: 0.92; }
+    }
+    .bar { transform-box: fill-box; transform-origin: left center; }
+    .b0 { animation: bar-sweep 8.5s cubic-bezier(0.22, 1, 0.36, 1) 0s infinite; }
+    .b1 { animation: bar-sweep 8.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s infinite; }
+    .b2 { animation: bar-sweep 8.5s cubic-bezier(0.22, 1, 0.36, 1) 0.36s infinite; }
+    .b3 { animation: bar-sweep 8.5s cubic-bezier(0.22, 1, 0.36, 1) 0.54s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bar { animation: none; transform: scaleX(1); opacity: 1; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="skill-grad-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4b6bff" />
+      <stop offset="100%" stop-color="#627dff" />
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="315" rx="20" fill="#11151d" stroke="#232a3b" stroke-width="1" />
+  <text x="824" y="38" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" fill="#8b94a7" opacity="0.78">04 / stack</text>
+  <text x="38" y="72" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">Have you really</text>
+  <text x="38" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">used all these?</text>
+  <text x="38" y="165" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#f3f5f8">Python</text>
+  <rect x="152" y="153" width="452" height="14" rx="7" fill="#252d40" />
+  <rect class="bar b0" x="152" y="153" width="357.1" height="14" rx="7" fill="url(#skill-grad-dark)" />
+  <text x="646" y="164" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" fill="#8b94a7">79%</text>
+  <rect x="664" y="146" width="160" height="28" rx="14" fill="#4b6bff" />
+  <text x="744" y="164" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" font-weight="700" fill="#ffffff">Saar / Twiggy</text>
+  <text x="38" y="203" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#f3f5f8">TypeScript</text>
+  <rect x="152" y="191" width="452" height="14" rx="7" fill="#252d40" />
+  <rect class="bar b1" x="152" y="191" width="415.8" height="14" rx="7" fill="url(#skill-grad-dark)" />
+  <text x="646" y="202" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" fill="#8b94a7">92%</text>
+  <rect x="664" y="184" width="160" height="28" rx="14" fill="#4b6bff" />
+  <text x="744" y="202" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" font-weight="700" fill="#ffffff">Rail Yatra / Klip</text>
+  <text x="38" y="241" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#f3f5f8">JavaScript</text>
+  <rect x="152" y="229" width="452" height="14" rx="7" fill="#252d40" />
+  <rect class="bar b2" x="152" y="229" width="311.9" height="14" rx="7" fill="url(#skill-grad-dark)" />
+  <text x="646" y="240" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" fill="#8b94a7">69%</text>
+  <rect x="664" y="222" width="160" height="28" rx="14" fill="#4b6bff" />
+  <text x="744" y="240" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" font-weight="700" fill="#ffffff">Scaling-Train</text>
+  <text x="38" y="279" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#f3f5f8">C++</text>
+  <rect x="152" y="267" width="452" height="14" rx="7" fill="#252d40" />
+  <rect class="bar b3" x="152" y="267" width="388.7" height="14" rx="7" fill="url(#skill-grad-dark)" />
+  <text x="646" y="278" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" fill="#8b94a7">86%</text>
+  <rect x="664" y="260" width="160" height="28" rx="14" fill="#4b6bff" />
+  <text x="744" y="278" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" font-weight="700" fill="#ffffff">1,000+ DSA</text>
+</svg>

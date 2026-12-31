@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" role="img">
+  <title>Project Card: Saar</title>
+  <desc>Saar: Hybrid BM25 + vector RAG. (50% -&gt; 100% evals).</desc>
+  <style>
+    @keyframes dot-pulse {
+      0%, 100% { opacity: 0.48; }
+      45% { opacity: 1; }
+    }
+    @keyframes bubble-in {
+      0% { opacity: 0.92; transform: translateY(4px); }
+      22%, 100% { opacity: 1; transform: translateY(0); }
+    }
+    .bubble { animation: bubble-in 5s ease-out 1 both; }
+    .d1 { animation: dot-pulse 1.6s ease-in-out 0s infinite; }
+    .d2 { animation: dot-pulse 1.6s ease-in-out 0.24s infinite; }
+    .d3 { animation: dot-pulse 1.6s ease-in-out 0.48s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bubble, .d1, .d2, .d3 { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="419" height="219" rx="20" fill="#11151d" stroke="#232a3b" stroke-width="1" />
+  <text x="392" y="34" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.5" fill="#8b94a7" opacity="0.78">02 / rag</text>
+  <text x="28" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">Anything</text>
+  <text x="28" y="106" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">else?</text>
+  <text x="28" y="131" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#8b94a7">Hybrid BM25 + vector RAG.</text>
+
+  <g class="bubble">
+    <rect x="176" y="148" width="216" height="54" rx="16" fill="#4b6bff" />
+    <path d="M376 196 L392 202 L386 184 Z" fill="#4b6bff" />
+    <text x="194" y="172" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Saar</text>
+    <text x="194" y="191" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" fill="#e8edff">50% -&gt; 100% evals</text>
+  </g>
+</svg>

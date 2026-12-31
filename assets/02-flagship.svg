@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="232" viewBox="0 0 860 232" role="img">
+  <title>Flagship Project: Rail Yatra</title>
+  <desc>Rail Yatra flagship card updated Dec 30. Conversational train booking and 8-tool MCP server.</desc>
+  <style>
+    @keyframes dot-pulse {
+      0%, 100% { opacity: 0.48; }
+      45% { opacity: 1; }
+    }
+    @keyframes bubble-in {
+      0% { opacity: 0.92; transform: translateY(4px); }
+      20%, 100% { opacity: 1; transform: translateY(0); }
+    }
+    .bubble { animation: bubble-in 4.6s ease-out 1 both; }
+    .d1 { animation: dot-pulse 1.5s ease-in-out 0s infinite; }
+    .d2 { animation: dot-pulse 1.5s ease-in-out 0.22s infinite; }
+    .d3 { animation: dot-pulse 1.5s ease-in-out 0.44s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bubble, .d1, .d2, .d3 { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="859" height="231" rx="20" fill="#11151d" stroke="#232a3b" stroke-width="1" />
+  <text x="824" y="38" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" fill="#8b94a7" opacity="0.78">01 / flagship</text>
+  <text x="38" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">Show me your</text>
+  <text x="38" y="138" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">best work.</text>
+  <text x="38" y="178" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#8b94a7">Conversational train booking &amp; 8-tool MCP server.</text>
+  <g class="bubble">
+    <rect x="466" y="128" width="358" height="66" rx="18" fill="#4b6bff" />
+    <path d="M808 188 L824 194 L818 175 Z" fill="#4b6bff" />
+    <text x="490" y="157" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Rail Yatra</text>
+    <circle class="d1" cx="778" cy="152" r="3.4" fill="#ffffff" />
+    <circle class="d2" cx="791" cy="152" r="3.4" fill="#ffffff" />
+    <circle class="d3" cx="804" cy="152" r="3.4" fill="#ffffff" />
+    <text x="490" y="179" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" fill="#e8edff">Updated Dec 30 · LangGraph · Bedrock · Postgres</text>
+  </g>
+</svg>

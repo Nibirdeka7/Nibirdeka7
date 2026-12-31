@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="244" viewBox="0 0 860 244" role="img">
+  <title>Contribution Activity Sparkline</title>
+  <desc>119 active days and 448 contributions across 52 weeks.</desc>
+  <style>
+    @keyframes spark-rise {
+      0% { transform: scaleY(0.72); opacity: 0.78; }
+      20%, 92% { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(0.72); opacity: 0.78; }
+    }
+    .spk { transform-box: fill-box; transform-origin: center bottom; }
+    .w0 { animation: spark-rise 9s ease-out 0s infinite; }
+    .w1 { animation: spark-rise 9s ease-out 0.14s infinite; }
+    .w2 { animation: spark-rise 9s ease-out 0.28s infinite; }
+    .w3 { animation: spark-rise 9s ease-out 0.42s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .spk { animation: none; transform: scaleY(1); opacity: 1; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="859" height="243" rx="20" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
+  <text x="824" y="38" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" fill="#57606a" opacity="0.78">snapshot · syncs daily</text>
+  <text x="38" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.04em" fill="#0d1117">119 active days</text>
+  <text x="38" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.04em" fill="#0d1117">in the last year.</text>
+  <rect x="658" y="80" width="166" height="28" rx="14" fill="#e8edff" stroke="#d0d7de" stroke-width="1" />
+  <text x="741" y="98" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" font-weight="700" fill="#5470ff">448 contributions</text>
+  <rect x="38.0" y="199.0" width="10.6" height="5.0" rx="2.5" fill="#dfe5ed" />
+  <rect class="spk w0" x="53.18" y="193.91" width="10.6" height="10.09" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w0" x="68.36" y="187.18" width="10.6" height="16.82" rx="3.5" fill="#3b5bff" />
+  <rect x="83.54" y="199.0" width="10.6" height="5.0" rx="2.5" fill="#dfe5ed" />
+  <rect class="spk w0" x="98.72" y="194.0" width="10.6" height="10.0" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w0" x="113.9" y="183.82" width="10.6" height="20.18" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w0" x="129.08" y="190.55" width="10.6" height="13.45" rx="3.5" fill="#3b5bff" />
+  <rect x="144.26" y="199.0" width="10.6" height="5.0" rx="2.5" fill="#dfe5ed" />
+  <rect class="spk w0" x="159.44" y="193.91" width="10.6" height="10.09" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w0" x="174.62" y="180.45" width="10.6" height="23.55" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w0" x="189.8" y="190.55" width="10.6" height="13.45" rx="3.5" fill="#3b5bff" />
+  <rect x="204.98" y="199.0" width="10.6" height="5.0" rx="2.5" fill="#dfe5ed" />
+  <rect class="spk w0" x="220.16" y="183.82" width="10.6" height="20.18" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w1" x="235.34" y="177.09" width="10.6" height="26.91" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w1" x="250.52" y="193.91" width="10.6" height="10.09" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w1" x="265.7" y="187.18" width="10.6" height="16.82" rx="3.5" fill="#3b5bff" />
+  <rect x="280.88" y="199.0" width="10.6" height="5.0" rx="2.5" fill="#dfe5ed" />
+  <rect class="spk w1" x="296.06" y="180.45" width="10.6" height="23.55" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w1" x="311.24" y="170.36" width="10.6" height="33.64" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w1" x="326.42" y="180.45" width="10.6" height="23.55" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w1" x="341.6" y="194.0" width="10.6" height="10.0" rx="3.5" fill="#3b5bff" />
+  <rect x="356.78" y="199.0" width="10.6" height="5.0" rx="2.5" fill="#dfe5ed" />
+  <rect class="spk w1" x="371.96" y="183.82" width="10.6" height="20.18" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w1" x="387.14" y="173.73" width="10.6" height="30.27" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w1" x="402.32" y="163.64" width="10.6" height="40.36" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w1" x="417.5" y="180.45" width="10.6" height="23.55" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="432.68" y="190.55" width="10.6" height="13.45" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="447.86" y="187.18" width="10.6" height="16.82" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="463.04" y="167.0" width="10.6" height="37.0" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="478.22" y="156.91" width="10.6" height="47.09" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="493.4" y="177.09" width="10.6" height="26.91" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="508.58" y="183.82" width="10.6" height="20.18" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="523.76" y="167.0" width="10.6" height="37.0" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="538.94" y="153.55" width="10.6" height="50.45" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="554.12" y="173.73" width="10.6" height="30.27" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="569.3" y="180.45" width="10.6" height="23.55" rx="3.5" fill="#3b5bff" />
+  <rect x="584.48" y="199.0" width="10.6" height="5.0" rx="2.5" fill="#dfe5ed" />
+  <rect class="spk w2" x="599.66" y="160.27" width="10.6" height="43.73" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w2" x="614.84" y="146.82" width="10.6" height="57.18" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w3" x="630.02" y="156.91" width="10.6" height="47.09" rx="3.5" fill="#3b5bff" />
+  <rect class="spk w3" x="645.2" y="160.27" width="10.6" height="43.73" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="660.38" y="173.73" width="10.6" height="30.27" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="675.56" y="153.55" width="10.6" height="50.45" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="690.74" y="136.73" width="10.6" height="67.27" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="705.92" y="163.64" width="10.6" height="40.36" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="721.1" y="150.18" width="10.6" height="53.82" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="736.28" y="140.09" width="10.6" height="63.91" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="751.46" y="156.91" width="10.6" height="47.09" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="766.64" y="130.0" width="10.6" height="74.0" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="781.82" y="143.45" width="10.6" height="60.55" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="797.0" y="133.36" width="10.6" height="70.64" rx="3.5" fill="#5470ff" />
+  <rect class="spk w3" x="812.18" y="140.09" width="10.6" height="63.91" rx="3.5" fill="#5470ff" />
+  <text x="38" y="226" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.5" fill="#57606a">52 weeks ago</text>
+  <text x="824" y="226" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.5" fill="#57606a">this week</text>
+</svg>
