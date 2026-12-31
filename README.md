@@ -111,7 +111,7 @@ An orchestrator Saga coordinates service steps with compensating actions, backed
 
 <sub>Python in Saar and Twiggy · TypeScript in Rail Yatra and Klip · JavaScript in Scaling-Train · C++ in 1,000+ DSA problems</sub>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/06-activity.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/06-activity-light.svg" /><img alt="119 active days and 448 contributions in the last year" src="assets/06-activity.svg" width="860" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/06-activity.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/06-activity-light.svg" /><img alt="115 active days and 460 contributions in the last year" src="assets/06-activity.svg" width="860" /></picture>
 
 </div>
 
