@@ -8,11 +8,8 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/04-skills.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/04-skills-light.svg" /><img alt="Have you really used all these? Language proof bars" src="assets/04-skills.svg" width="860" /></picture></p>
 
-<<<<<<< HEAD
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/04b-stack.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/04b-stack-light.svg" /><img alt="Tech stack: languages, frontend, backend, AI agents, data, queues and cloud" src="assets/04b-stack.svg" width="860" /></picture></p>
 
-=======
->>>>>>> f5d9c6f9294efad63bdc69f082f28dfe5468e92c
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/05-activity.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/05-activity-light.svg" /><img alt="115 active days in the last year" src="assets/05-activity.svg" width="860" /></picture></p>
 
 <p align="center"><a href="https://linkedin.com/in/nibirdeka"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/06-cta.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/06-cta-light.svg" /><img alt="When can we talk? Open for 2027 internships" src="assets/06-cta.svg" width="860" /></picture></a></p>
