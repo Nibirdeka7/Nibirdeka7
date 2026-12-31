@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="244" viewBox="0 0 860 244" role="img">
   <title>Contribution Activity Sparkline</title>
+<<<<<<< HEAD
   <desc>115 active days and 460 contributions across 52 weeks.</desc>
+=======
+  <desc>115 active days and 461 contributions across 52 weeks.</desc>
+>>>>>>> f5d9c6f9294efad63bdc69f082f28dfe5468e92c
   <style>
     @keyframes spark-rise {
       0% { transform: scaleY(0.72); opacity: 0.78; }
@@ -21,7 +25,11 @@
   <text x="38" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">115 active days</text>
   <text x="38" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">in the last year.</text>
   <rect x="658" y="80" width="166" height="28" rx="14" fill="#1a2440" stroke="#232a3b" stroke-width="1" />
+<<<<<<< HEAD
   <text x="741" y="98" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" font-weight="700" fill="#627dff">460 contributions</text>
+=======
+  <text x="741" y="98" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" font-weight="700" fill="#627dff">461 contributions</text>
+>>>>>>> f5d9c6f9294efad63bdc69f082f28dfe5468e92c
   <rect class="spk w0" x="38.0" y="179.95" width="10.6" height="24.05" rx="3.5" fill="#4b6bff" />
   <rect class="spk w0" x="53.18" y="194.0" width="10.6" height="10.0" rx="3.5" fill="#4b6bff" />
   <rect class="spk w0" x="68.36" y="187.35" width="10.6" height="16.65" rx="3.5" fill="#4b6bff" />
@@ -73,7 +81,11 @@
   <rect class="spk w3" x="766.64" y="181.8" width="10.6" height="22.2" rx="3.5" fill="#627dff" />
   <rect x="781.82" y="199.0" width="10.6" height="5.0" rx="2.5" fill="#252d40" />
   <rect class="spk w3" x="797.0" y="167.0" width="10.6" height="37.0" rx="3.5" fill="#627dff" />
+<<<<<<< HEAD
   <rect class="spk w3" x="812.18" y="157.75" width="10.6" height="46.25" rx="3.5" fill="#627dff" />
+=======
+  <rect class="spk w3" x="812.18" y="155.9" width="10.6" height="48.1" rx="3.5" fill="#627dff" />
+>>>>>>> f5d9c6f9294efad63bdc69f082f28dfe5468e92c
   <text x="38" y="226" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.5" fill="#8b94a7">52 weeks ago</text>
   <text x="824" y="226" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.5" fill="#8b94a7">this week</text>
 </svg>
