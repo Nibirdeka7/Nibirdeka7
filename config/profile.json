@@ -1,0 +1,232 @@
+{
+  "username": "Nibirdeka7",
+  "display_name": "Nibir Deka",
+  "initials": "ND",
+  "avatar_path": "assets/avatar.jpg",
+  "show_twiggy_live_link": false,
+  "contact_url": "https://linkedin.com/in/nibirdeka",
+  "email": "",
+  "website_url": "https://www.nibirdeka.in",
+  "website_label": "nibirdeka.in",
+  "blog_url": "https://nibirdeka.in/blog/rail-yatra-architecture",
+  "hero": {
+    "tab_left": "Welcome.tsx · interview-mode",
+    "tab_right": "nibirdeka.in",
+    "heading_line_1": "So, what",
+    "heading_line_2": "do you do?",
+    "subline": "Pick a question round below to branch the interview.",
+    "bubble_title": "AI Systems & Backend",
+    "bubble_sub": "Nibir Deka · 3rd-year CSE, NIT Silchar",
+    "status_left": "main · CGPA 8.98 · Knight 1966 · 1,000+ DSA",
+    "status_right": "UTF-8 · TypeScript · Python · C++",
+    "caption": "Nibir Deka · 3rd-year CSE at NIT Silchar (CGPA 8.98) · LeetCode Knight (1966, 1,000+ solved) · Building AI agents, MCP servers, and backend systems."
+  },
+  "nav_rounds": [
+    {
+      "file": "02a-nav-agents",
+      "kicker": "ROUND 01",
+      "title": "Agents & MCP",
+      "sub": "Rail Yatra · Saar",
+      "anchor": "round-1-agents-and-mcp",
+      "active": true
+    },
+    {
+      "file": "02b-nav-systems",
+      "kicker": "ROUND 02",
+      "title": "Backends",
+      "sub": "Klip · Scaling-Train",
+      "anchor": "round-2-backends-and-shipped-systems",
+      "active": false
+    },
+    {
+      "file": "02c-nav-experience",
+      "kicker": "ROUND 03",
+      "title": "Experience",
+      "sub": "Internships · CSS",
+      "anchor": "round-3-experience-campus-and-dsa",
+      "active": false
+    },
+    {
+      "file": "02d-nav-human",
+      "kicker": "ROUND 04",
+      "title": "Off the Clock",
+      "sub": "Artist.tsx · Notes",
+      "anchor": "round-4-quick-quiz-and-off-the-clock",
+      "active": false
+    }
+  ],
+  "repos": {
+    "RailYatra": {
+      "slug": "RailYatra",
+      "url": "https://github.com/Nibirdeka7/RailYatra",
+      "default_branch": "main",
+      "verified": true,
+      "pushed_at": "2026-12-30T14:17:37Z"
+    },
+    "Saar": {
+      "slug": "Saar",
+      "url": "https://github.com/Nibirdeka7/Saar",
+      "default_branch": "master",
+      "verified": true,
+      "pushed_at": "2026-12-11T09:26:56Z"
+    },
+    "Twiggy": {
+      "slug": "Twiggy",
+      "url": "https://github.com/Nibirdeka7/Twiggy",
+      "default_branch": "main",
+      "verified": true,
+      "pushed_at": "2026-12-26T20:01:18Z"
+    },
+    "Klip": {
+      "slug": "Klip",
+      "url": "https://github.com/Nibirdeka7/Klip",
+      "default_branch": "main",
+      "verified": true,
+      "pushed_at": "2026-12-28T19:25:45Z"
+    },
+    "Scaling-Train": {
+      "slug": "Scaling-Train",
+      "url": "https://github.com/Nibirdeka7/Scaling-Train",
+      "default_branch": "main",
+      "verified": true,
+      "pushed_at": "2026-07-11T08:14:35Z"
+    },
+    "mockmate": {
+      "slug": "mockmate",
+      "url": "https://github.com/Nibirdeka7/mockmate",
+      "default_branch": "main",
+      "verified": true,
+      "is_fork": true,
+      "alt_non_fork_slug": "AI_MOCK_INTERVIEW",
+      "alt_non_fork_url": "https://github.com/Nibirdeka7/AI_MOCK_INTERVIEW",
+      "pushed_at": "2025-12-24T19:00:20Z"
+    },
+    "authflow": {
+      "slug": "authflow",
+      "url": "https://github.com/Nibirdeka7/authflow",
+      "default_branch": "main",
+      "verified": true,
+      "pushed_at": "2026-07-26T14:44:22Z"
+    }
+  },
+  "language_repo_list": [
+    "RailYatra",
+    "Saar",
+    "Twiggy",
+    "Klip",
+    "Scaling-Train",
+    "AI_MOCK_INTERVIEW",
+    "authflow"
+  ],
+  "flagship": {
+    "repo_key": "RailYatra",
+    "tab_left": "Projects.tsx · flagship",
+    "heading_line_1": "Show me your",
+    "heading_line_2": "best work.",
+    "subline": "Click card for code · Expand Round 1 below for architecture probe",
+    "bubble_title": "Rail Yatra",
+    "bubble_sub_suffix": "LangGraph · 8-tool MCP",
+    "architecture_url": "https://nibirdeka.in/blog/rail-yatra-architecture"
+  },
+  "project_pair": [
+    {
+      "file": "04a-project-saar",
+      "repo_key": "Saar",
+      "tab_left": "Projects.tsx · RAG",
+      "heading_line_1": "Anything",
+      "heading_line_2": "else?",
+      "bubble_title": "Saar",
+      "bubble_sub": "50% to 100% evals",
+      "show_dots": false,
+      "caption_label": "Saar",
+      "caption_text": "6-node LangGraph RAG pipeline · hybrid BM25 + vector retrieval"
+    },
+    {
+      "file": "04b-project-twiggy",
+      "repo_key": "Twiggy",
+      "tab_left": "Projects.tsx · MCP",
+      "heading_line_1": "One",
+      "heading_line_2": "more?",
+      "bubble_title": "Twiggy Genie",
+      "bubble_sub": "India AI Open R2",
+      "show_dots": true,
+      "caption_label": "Twiggy Genie",
+      "caption_text": "Guarded FastAPI MCP commerce agent · India AI Open R2"
+    }
+  ],
+  "skills": {
+    "tab_left": "Skills.json · repo-verified",
+    "tab_right": "C++ · Python · TS · JS",
+    "heading_line_1": "Have you really",
+    "heading_line_2": "used all these?",
+    "caption": "Python in Saar and Twiggy · TypeScript in Rail Yatra and Klip · JavaScript in Scaling-Train · C++ in 1,000+ DSA problems",
+    "rows": [
+      {
+        "name": "Python",
+        "pill": "Saar / Twiggy",
+        "fallback_pct": 92,
+        "source": "github"
+      },
+      {
+        "name": "TypeScript",
+        "pill": "Rail Yatra / Klip",
+        "fallback_pct": 88,
+        "source": "github"
+      },
+      {
+        "name": "JavaScript",
+        "pill": "Scaling-Train",
+        "fallback_pct": 80,
+        "source": "github"
+      },
+      {
+        "name": "C++",
+        "pill": "1,000+ DSA",
+        "fallback_pct": 86,
+        "source": "fixed"
+      }
+    ]
+  },
+  "activity": {
+    "tab_left": "git-log · last-12-months",
+    "axis_left": "52 weeks ago",
+    "axis_right": "this week"
+  },
+  "cta": {
+    "tab_left": "Contact.tsx · open-for-internships",
+    "tab_right": "2027 Summer roles",
+    "heading_line_1": "When can",
+    "heading_line_2": "we talk?",
+    "terminal_command": "$ open nibirdeka.in  # interactive VS Code portfolio, terminal (Ctrl + `), Blog.md & Artist.tsx"
+  },
+  "footer_links": [
+    {
+      "label": "Website",
+      "url": "https://www.nibirdeka.in"
+    },
+    {
+      "label": "Blog",
+      "url": "https://nibirdeka.in/blog/rail-yatra-architecture"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/nibirdeka"
+    },
+    {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/NibirDeka7/"
+    },
+    {
+      "label": "Codeforces",
+      "url": "https://codeforces.com/profile/NibirDeka"
+    },
+    {
+      "label": "CodeChef",
+      "url": "https://www.codechef.com/users/nibir_07"
+    }
+  ],
+  "external_links": {
+    "mockmate_live": "https://mockmate-pokh.vercel.app",
+    "authflow_npm": "https://www.npmjs.com/package/@nibir_dev/authflow"
+  }
+}

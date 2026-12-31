@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="234" viewBox="0 0 420 234" role="img">
+  <title>Project Card: Saar</title>
+  <desc>Saar: 50% to 100% evals.</desc>
+  <style>
+    @keyframes dot-pulse {
+      0%, 100% { opacity: 0.48; }
+      45% { opacity: 1; }
+    }
+    @keyframes bubble-in {
+      0% { opacity: 0.92; transform: translateY(4px); }
+      22%, 100% { opacity: 1; transform: translateY(0); }
+    }
+    .bubble { animation: bubble-in 5s ease-out 1 both; }
+    .d1 { animation: dot-pulse 1.6s ease-in-out 0s infinite; }
+    .d2 { animation: dot-pulse 1.6s ease-in-out 0.24s infinite; }
+    .d3 { animation: dot-pulse 1.6s ease-in-out 0.48s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bubble, .d1, .d2, .d3 { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+  <defs>
+    <clipPath id="pair-04a-project-saar-light">
+      <rect x="0.5" y="0.5" width="419" height="200" rx="20" />
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="419" height="233" rx="20" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
+  <g clip-path="url(#pair-04a-project-saar-light)">
+    <rect x="0" y="0" width="420" height="34" fill="#eef1f5" />
+    <line x1="0" y1="34" x2="420" y2="34" stroke="#d0d7de" stroke-width="1" />
+  </g>
+  <circle cx="22" cy="17" r="4.8" fill="#ff5f57" />
+  <circle cx="38" cy="17" r="4.8" fill="#febc2e" />
+  <circle cx="54" cy="17" r="4.8" fill="#28c840" />
+  <text x="72" y="21" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11.5" fill="#57606a">Projects.tsx · RAG</text>
+  <text x="400" y="21" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" fill="#57606a">Nibirdeka7/Saar</text>
+  <text x="28" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.04em" fill="#0d1117">Anything</text>
+  <text x="28" y="138" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.04em" fill="#0d1117">else?</text>
+
+  <g class="bubble">
+    <rect x="176" y="152" width="216" height="58" rx="16" fill="#3b5bff" />
+    <path d="M376 204 L392 210 L386 192 Z" fill="#3b5bff" />
+    <text x="194" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Saar</text>
+    <text x="194" y="197" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" fill="#eef2ff">50% to 100% evals</text>
+  </g>
+</svg>

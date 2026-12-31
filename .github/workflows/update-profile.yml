@@ -1,0 +1,52 @@
+name: Update Profile README
+
+on:
+  schedule:
+    # Runs daily at 01:15 UTC (~06:45 AM IST)
+    - cron: "15 1 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "config/profile.json"
+      - "scripts/**"
+      - "assets/avatar.*"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install optional Pillow for avatar resizing
+        run: python -m pip install --upgrade pip && pip install pillow || true
+
+      - name: Generate profile SVGs and README
+        env:
+          # Optional: add a repository secret named PROFILE_TOKEN (classic PAT with read:user scope)
+          # to include private contribution counts in the GitHub GraphQL calendar query.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+        run: python scripts/generate_readme.py
+
+      - name: Commit updated profile assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets data
+          if git diff --cached --quiet; then
+            echo "No profile changes to commit."
+          else
+            git commit -m "chore: refresh profile stats and SVG cards"
+            git push
+          fi

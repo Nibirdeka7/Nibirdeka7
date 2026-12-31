@@ -1,0 +1,27 @@
+{
+  "is_seed_snapshot": true,
+  "last_synced": "2026-12-31",
+  "total_contributions": 448,
+  "active_days": 119,
+  "weekly_contributions": [
+    0, 3, 5, 0, 2, 6, 4, 0, 3, 7,
+    4, 0, 6, 8, 3, 5, 0, 7, 10, 7,
+    2, 0, 6, 9, 12, 7, 4, 5, 11, 14,
+    8, 6, 11, 15, 9, 7, 0, 13, 17, 14,
+    13, 9, 15, 20, 12, 16, 19, 14, 22, 18, 21, 19
+  ],
+  "language_bytes": {
+    "TypeScript": 1419759,
+    "Python": 908343,
+    "JavaScript": 522468
+  },
+  "repo_pushed_at": {
+    "RailYatra": "2026-12-30T14:17:37Z",
+    "Saar": "2026-12-11T09:26:56Z",
+    "Twiggy": "2026-12-26T20:01:18Z",
+    "Klip": "2026-12-28T19:25:45Z",
+    "Scaling-Train": "2026-07-11T08:14:35Z",
+    "mockmate": "2025-12-24T19:00:20Z",
+    "authflow": "2026-07-26T14:44:22Z"
+  }
+}
