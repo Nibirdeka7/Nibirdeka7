@@ -6,6 +6,7 @@
       0%, 100% { opacity: 0.48; transform: translateY(0); }
       40% { opacity: 1; transform: translateY(-2.5px); }
     }
+    .cd1, .cd2, .cd3 { transform-box: fill-box; transform-origin: center; }
     .cd1 { animation: cta-dot 1.5s ease-in-out 0s infinite; }
     .cd2 { animation: cta-dot 1.5s ease-in-out 0.2s infinite; }
     .cd3 { animation: cta-dot 1.5s ease-in-out 0.4s infinite; }

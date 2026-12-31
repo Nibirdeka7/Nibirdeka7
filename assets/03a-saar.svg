@@ -2,32 +2,140 @@
   <title>Project Card: Saar</title>
   <desc>Saar: Hybrid BM25 + vector RAG. (50% -&gt; 100% evals).</desc>
   <style>
-    @keyframes dot-pulse {
-      0%, 100% { opacity: 0.48; }
-      45% { opacity: 1; }
+    @keyframes q-cycle {
+      0%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
     }
-    @keyframes bubble-in {
-      0% { opacity: 0.92; transform: translateY(4px); }
-      22%, 100% { opacity: 1; transform: translateY(0); }
+    @keyframes wipe-1 {
+      0% { transform: translateX(0%); }
+      6%, 100% { transform: translateX(104%); }
     }
-    .bubble { animation: bubble-in 5s ease-out 1 both; }
-    .d1 { animation: dot-pulse 1.6s ease-in-out 0s infinite; }
-    .d2 { animation: dot-pulse 1.6s ease-in-out 0.24s infinite; }
-    .d3 { animation: dot-pulse 1.6s ease-in-out 0.48s infinite; }
+    @keyframes wipe-2 {
+      0%, 6% { transform: translateX(0%); }
+      14%, 100% { transform: translateX(104%); }
+    }
+    @keyframes sub-fade {
+      0%, 10% { opacity: 0; }
+      16%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes think-pop {
+      0%, 15% { opacity: 0; transform: scale(0.85); }
+      18%, 31% { opacity: 1; transform: scale(1); }
+      35%, 100% { opacity: 0; transform: scale(1.04); }
+    }
+    @keyframes dot-bounce {
+      0%, 100% { transform: translateY(0px); opacity: 0.45; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+    @keyframes reply-pop {
+      0%, 33% { opacity: 0; transform: scale(0.94); }
+      38%, 88% { opacity: 1; transform: scale(1); }
+      95%, 100% { opacity: 0; transform: scale(0.98); }
+    }
+    @keyframes reply-text {
+      0%, 37% { opacity: 0; }
+      43%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes pulse-status {
+      0%, 100% { opacity: 0.68; }
+      50% { opacity: 1; }
+    }
+    .q-wrap {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: q-cycle 10s ease-in-out 1.5s infinite both;
+    }
+    .curtain-1 {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: wipe-1 10s cubic-bezier(0.22, 1, 0.36, 1) 1.5s infinite both;
+    }
+    .curtain-2 {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: wipe-2 10s cubic-bezier(0.22, 1, 0.36, 1) 1.5s infinite both;
+    }
+    .q-sub {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: sub-fade 10s ease-out 1.5s infinite both;
+    }
+    .think {
+      transform-box: fill-box;
+      transform-origin: bottom right;
+      animation: think-pop 10s ease-out 1.5s infinite both;
+    }
+    .td {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dot-bounce 0.85s ease-in-out infinite;
+    }
+    .td1 { animation-delay: 0s; }
+    .td2 { animation-delay: 0.15s; }
+    .td3 { animation-delay: 0.30s; }
+    .reply {
+      transform-box: fill-box;
+      transform-origin: bottom right;
+      animation: reply-pop 10s cubic-bezier(0.22, 1, 0.36, 1) 1.5s infinite both;
+    }
+    .reply-txt {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: reply-text 10s ease-out 1.5s infinite both;
+    }
     @media (prefers-reduced-motion: reduce) {
-      .bubble, .d1, .d2, .d3 { animation: none; opacity: 1; transform: none; }
+      .q-wrap, .q-sub, .reply, .reply-txt, .rt-1, .rt-2, .rt-3 {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .curtain-1, .curtain-2, .cursor, .think, .td {
+        animation: none;
+        display: none;
+        opacity: 0;
+      }
+      .status-dot {
+        animation: none;
+        opacity: 1;
+      }
     }
   </style>
+  <defs>
+    <clipPath id="03a-saar-c1-dark">
+      <rect x="24" y="28" width="260" height="50" />
+    </clipPath>
+    <clipPath id="03a-saar-c2-dark">
+      <rect x="24" y="72" width="260" height="48" />
+    </clipPath>
+  </defs>
   <rect x="0.5" y="0.5" width="419" height="219" rx="20" fill="#11151d" stroke="#232a3b" stroke-width="1" />
   <text x="392" y="34" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.5" fill="#8b94a7" opacity="0.78">02 / rag</text>
-  <text x="28" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">Anything</text>
-  <text x="28" y="106" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">else?</text>
-  <text x="28" y="131" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#8b94a7">Hybrid BM25 + vector RAG.</text>
-
-  <g class="bubble">
+  <g class="q-wrap">
+    <text x="28" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">Anything</text>
+    <g clip-path="url(#03a-saar-c1-dark)">
+      <rect class="curtain-1" x="24" y="28" width="260" height="50" fill="#11151d" />
+    </g>
+    <text x="28" y="106" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.04em" fill="#f3f5f8">else?</text>
+    <g clip-path="url(#03a-saar-c2-dark)">
+      <rect class="curtain-2" x="24" y="72" width="260" height="48" fill="#11151d" />
+    </g>
+  </g>
+  <text class="q-sub" x="28" y="131" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#8b94a7">Hybrid BM25 + vector RAG.</text>
+  <g class="think">
+    <rect x="308" y="158" width="84" height="44" rx="18" fill="#4b6bff" />
+    <path d="M378 196 L392 202 L386 186 Z" fill="#4b6bff" />
+    <circle class="td td1" cx="333" cy="180" r="4.2" fill="#ffffff" />
+    <circle class="td td2" cx="350" cy="180" r="4.2" fill="#ffffff" />
+    <circle class="td td3" cx="367" cy="180" r="4.2" fill="#ffffff" />
+  </g>
+  <g class="reply">
     <rect x="176" y="148" width="216" height="54" rx="16" fill="#4b6bff" />
     <path d="M376 196 L392 202 L386 184 Z" fill="#4b6bff" />
-    <text x="194" y="172" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Saar</text>
-    <text x="194" y="191" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" fill="#e8edff">50% -&gt; 100% evals</text>
+    <g class="reply-txt">
+      <text x="194" y="172" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Saar</text>
+      <text x="194" y="191" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" fill="#e8edff">50% -&gt; 100% evals</text>
+    </g>
   </g>
 </svg>

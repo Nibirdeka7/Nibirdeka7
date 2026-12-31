@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate clean minimalist dark/light SVG cards, pill buttons, README.md, and preview.html."""
+"""Generate dark/light SVG cards with 3-step chat animations, pill buttons, README.md, and preview.html."""
 
 from __future__ import annotations
 
@@ -31,10 +31,13 @@ THEMES: dict[str, dict[str, str]] = {
     "dark": {
         "outer": "#0d1117",
         "surface": "#11151d",
+        "panel": "#161c2b",
+        "panel_border": "#28334d",
         "titlebar": "#0c0f15",
         "border": "#232a3b",
         "track": "#252d40",
         "text": "#f3f5f8",
+        "body_p2": "#c9d1df",
         "muted": "#8b94a7",
         "accent": "#4b6bff",
         "accent_soft": "#627dff",
@@ -52,10 +55,13 @@ THEMES: dict[str, dict[str, str]] = {
     "light": {
         "outer": "#ffffff",
         "surface": "#f6f8fa",
+        "panel": "#ffffff",
+        "panel_border": "#d0d7de",
         "titlebar": "#eef1f5",
         "border": "#d0d7de",
         "track": "#dfe5ed",
         "text": "#0d1117",
+        "body_p2": "#3b434f",
         "muted": "#57606a",
         "accent": "#3b5bff",
         "accent_soft": "#5470ff",
@@ -288,17 +294,157 @@ def svg_wrap(
     )
 
 
+def chat_animation_css(delay_s: float, anchor: str, include_cursor: bool = False, extra_css: str = "") -> str:
+    """Shared 10.0s 3-step sequential animation CSS for all 5 chat cards."""
+    cursor_css = ""
+    if include_cursor:
+        cursor_css = f"""    @keyframes hero-cursor {{
+      0%, 2.5% {{ opacity: 1; }}
+      3.5%, 5.5% {{ opacity: 0.15; }}
+      6.5%, 9% {{ opacity: 1; }}
+      10%, 12.5% {{ opacity: 0.15; }}
+      13.5%, 16% {{ opacity: 1; }}
+      17%, 100% {{ opacity: 0; }}
+    }}
+    .cursor {{
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hero-cursor 10s steps(1, end) {delay_s}s infinite both;
+    }}
+"""
+    return f"""    @keyframes q-cycle {{
+      0%, 88% {{ opacity: 1; }}
+      95%, 100% {{ opacity: 0; }}
+    }}
+    @keyframes wipe-1 {{
+      0% {{ transform: translateX(0%); }}
+      6%, 100% {{ transform: translateX(104%); }}
+    }}
+    @keyframes wipe-2 {{
+      0%, 6% {{ transform: translateX(0%); }}
+      14%, 100% {{ transform: translateX(104%); }}
+    }}
+    @keyframes sub-fade {{
+      0%, 10% {{ opacity: 0; }}
+      16%, 88% {{ opacity: 1; }}
+      95%, 100% {{ opacity: 0; }}
+    }}
+    @keyframes think-pop {{
+      0%, 15% {{ opacity: 0; transform: scale(0.85); }}
+      18%, 31% {{ opacity: 1; transform: scale(1); }}
+      35%, 100% {{ opacity: 0; transform: scale(1.04); }}
+    }}
+    @keyframes dot-bounce {{
+      0%, 100% {{ transform: translateY(0px); opacity: 0.45; }}
+      40% {{ transform: translateY(-5px); opacity: 1; }}
+    }}
+    @keyframes reply-pop {{
+      0%, 33% {{ opacity: 0; transform: scale(0.94); }}
+      38%, 88% {{ opacity: 1; transform: scale(1); }}
+      95%, 100% {{ opacity: 0; transform: scale(0.98); }}
+    }}
+    @keyframes reply-text {{
+      0%, 37% {{ opacity: 0; }}
+      43%, 88% {{ opacity: 1; }}
+      95%, 100% {{ opacity: 0; }}
+    }}
+    @keyframes pulse-status {{
+      0%, 100% {{ opacity: 0.68; }}
+      50% {{ opacity: 1; }}
+    }}
+    .q-wrap {{
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: q-cycle 10s ease-in-out {delay_s}s infinite both;
+    }}
+    .curtain-1 {{
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: wipe-1 10s cubic-bezier(0.22, 1, 0.36, 1) {delay_s}s infinite both;
+    }}
+    .curtain-2 {{
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: wipe-2 10s cubic-bezier(0.22, 1, 0.36, 1) {delay_s}s infinite both;
+    }}
+    .q-sub {{
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: sub-fade 10s ease-out {delay_s}s infinite both;
+    }}
+    .think {{
+      transform-box: fill-box;
+      transform-origin: {anchor};
+      animation: think-pop 10s ease-out {delay_s}s infinite both;
+    }}
+    .td {{
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dot-bounce 0.85s ease-in-out infinite;
+    }}
+    .td1 {{ animation-delay: 0s; }}
+    .td2 {{ animation-delay: 0.15s; }}
+    .td3 {{ animation-delay: 0.30s; }}
+    .reply {{
+      transform-box: fill-box;
+      transform-origin: {anchor};
+      animation: reply-pop 10s cubic-bezier(0.22, 1, 0.36, 1) {delay_s}s infinite both;
+    }}
+    .reply-txt {{
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: reply-text 10s ease-out {delay_s}s infinite both;
+    }}
+{cursor_css}{extra_css}    @media (prefers-reduced-motion: reduce) {{
+      .q-wrap, .q-sub, .reply, .reply-txt, .rt-1, .rt-2, .rt-3 {{
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }}
+      .curtain-1, .curtain-2, .cursor, .think, .td {{
+        animation: none;
+        display: none;
+        opacity: 0;
+      }}
+      .status-dot {{
+        animation: none;
+        opacity: 1;
+      }}
+    }}"""
+
+
+def thinking_bubble_svg(x: int, y: int, tail_side: str, t: dict[str, str]) -> str:
+    """Compact 84x44 electric-blue thinking bubble with 3 bouncing white dots."""
+    w, h = 84, 44
+    if tail_side == "left":
+        tail = f'<path d="M{x + 14} {y + 38} L{x} {y + 44} L{x + 6} {y + 28} Z" fill="{t["accent"]}" />'
+    else:
+        tail = f'<path d="M{x + w - 14} {y + 38} L{x + w} {y + 44} L{x + w - 6} {y + 28} Z" fill="{t["accent"]}" />'
+    cy = y + 22
+    return (
+        f'  <g class="think">\n'
+        f'    <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="{t["accent"]}" />\n'
+        f"    {tail}\n"
+        f'    <circle class="td td1" cx="{x + 25}" cy="{cy}" r="4.2" fill="#ffffff" />\n'
+        f'    <circle class="td td2" cx="{x + 42}" cy="{cy}" r="4.2" fill="#ffffff" />\n'
+        f'    <circle class="td td3" cx="{x + 59}" cy="{cy}" r="4.2" fill="#ffffff" />\n'
+        f"  </g>"
+    )
+
+
 def render_hero(
     profile: dict[str, Any],
     t: dict[str, str],
     avatar_uri: str | None,
     theme_name: str,
 ) -> str:
-    """Hero card (860x268) - ONLY card keeping subtle VS Code chrome."""
+    """Hero card (860x268) - keeps VS Code chrome, delay 0s."""
     w, h = 860, 268
     hero = profile["hero"]
     clip_card = f"hero-card-{theme_name}"
     clip_av = f"hero-av-{theme_name}"
+    clip_c1 = f"hero-c1-{theme_name}"
+    clip_c2 = f"hero-c2-{theme_name}"
 
     defs = (
         f'    <clipPath id="{clip_card}">\n'
@@ -306,6 +452,12 @@ def render_hero(
         f"    </clipPath>\n"
         f'    <clipPath id="{clip_av}">\n'
         f'      <circle cx="764" cy="96" r="42" />\n'
+        f"    </clipPath>\n"
+        f'    <clipPath id="{clip_c1}">\n'
+        f'      <rect x="34" y="64" width="320" height="62" />\n'
+        f"    </clipPath>\n"
+        f'    <clipPath id="{clip_c2}">\n'
+        f'      <rect x="34" y="122" width="360" height="64" />\n'
         f"    </clipPath>"
     )
 
@@ -325,25 +477,15 @@ def render_hero(
             f'fill="{t["accent"]}">{esc(profile["initials"])}</text>'
         )
 
-    styles = """    @keyframes blink-cursor {
-      0%, 48% { opacity: 1; }
-      52%, 96% { opacity: 0.14; }
-      100% { opacity: 1; }
+    extra_css = """    .status-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse-status 2.1s ease-in-out infinite;
     }
-    @keyframes bubble-in {
-      0% { opacity: 0.92; transform: translateY(4px); }
-      18%, 100% { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pulse-status {
-      0%, 100% { opacity: 0.68; }
-      50% { opacity: 1; }
-    }
-    .cursor { animation: blink-cursor 1.15s steps(1, end) infinite; }
-    .bubble { animation: bubble-in 4.2s ease-out 1 both; }
-    .status-dot { animation: pulse-status 2.1s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .cursor, .bubble, .status-dot { animation: none; opacity: 1; transform: none; }
-    }"""
+"""
+    styles = chat_animation_css(0.0, "bottom right", include_cursor=True, extra_css=extra_css)
+
+    think_svg = thinking_bubble_svg(740, 170, "right", t)
 
     body = (
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="20" '
@@ -361,20 +503,31 @@ def render_hero(
         f'fill="{t["muted"]}">{esc(hero["tab_left"])}</text>\n'
         f'  <text x="838" y="21" text-anchor="end" font-family="{MONO_FONT}" '
         f'font-size="11" fill="{t["muted"]}">{esc(hero["tab_right"])}</text>\n'
-        f'  <text x="38" y="114" font-family="{SANS_FONT}" font-size="50" font-weight="800" '
+        f'  <g class="q-wrap">\n'
+        f'    <text x="38" y="114" font-family="{SANS_FONT}" font-size="50" font-weight="800" '
         f'letter-spacing="-0.04em" fill="{t["text"]}">{esc(hero["heading_line_1"])}</text>\n'
-        f'  <text x="38" y="168" font-family="{SANS_FONT}" font-size="50" font-weight="800" '
+        f'    <g clip-path="url(#{clip_c1})">\n'
+        f'      <rect class="curtain-1" x="34" y="64" width="320" height="62" fill="{t["surface"]}" />\n'
+        f"    </g>\n"
+        f'    <text x="38" y="168" font-family="{SANS_FONT}" font-size="50" font-weight="800" '
         f'letter-spacing="-0.04em" fill="{t["text"]}">{esc(hero["heading_line_2"])}'
         f'<tspan class="cursor" font-family="{MONO_FONT}" font-weight="400" dx="2" '
         f'fill="{t["accent"]}">|</tspan></text>\n'
+        f'    <g clip-path="url(#{clip_c2})">\n'
+        f'      <rect class="curtain-2" x="34" y="122" width="360" height="64" fill="{t["surface"]}" />\n'
+        f"    </g>\n"
+        f"  </g>\n"
         f"{avatar_block}\n"
-        f'  <g class="bubble">\n'
+        f"{think_svg}\n"
+        f'  <g class="reply">\n'
         f'    <rect x="524" y="156" width="300" height="58" rx="17" fill="{t["accent"]}" />\n'
         f'    <path d="M808 208 L824 214 L818 196 Z" fill="{t["accent"]}" />\n'
-        f'    <text x="546" y="182" font-family="{SANS_FONT}" font-size="15.5" font-weight="700" '
+        f'    <g class="reply-txt">\n'
+        f'      <text x="546" y="182" font-family="{SANS_FONT}" font-size="15.5" font-weight="700" '
         f'fill="#ffffff">{esc(hero["bubble_title"])}</text>\n'
-        f'    <text x="546" y="201" font-family="{SANS_FONT}" font-size="12" font-weight="500" '
+        f'      <text x="546" y="201" font-family="{SANS_FONT}" font-size="12" font-weight="500" '
         f'fill="{t["bubble_sub"]}">{esc(hero["bubble_sub"])}</text>\n'
+        f"    </g>\n"
         f"  </g>\n"
         f'  <circle class="status-dot" cx="24" cy="251" r="4.2" fill="{t["status_green"]}" />\n'
         f'  <text x="38" y="255" font-family="{MONO_FONT}" font-size="11.2" '
@@ -388,7 +541,100 @@ def render_hero(
         w,
         h,
         "Nibir Deka Hero Card",
-        "So, what do you do? Nibir Deka, AI Systems and Backend, 3rd-year CSE at NIT Silchar.",
+        "So, what do you do? Nibir Deka, Full-Stack, Backend and AI, 3rd-year CSE at NIT Silchar.",
+        styles,
+        defs,
+        body,
+    )
+
+
+def render_about(profile: dict[str, Any], t: dict[str, str], theme_name: str) -> str:
+    """About Me interview card (860x308) - no dots/bar, delay 0.5s, pure SVG text/tspan."""
+    w, h = 860, 308
+    cfg = profile["about"]
+    clip_q = f"about-q-{theme_name}"
+
+    defs = (
+        f'    <clipPath id="{clip_q}">\n'
+        f'      <rect x="40" y="34" width="520" height="54" />\n'
+        f"    </clipPath>"
+    )
+
+    extra_css = """    @keyframes rt-1 {
+      0%, 36% { opacity: 0; }
+      41%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes rt-2 {
+      0%, 38% { opacity: 0; }
+      43.5%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes rt-3 {
+      0%, 40% { opacity: 0; }
+      46%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    .rt-1 {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: rt-1 10s ease-out 0.5s infinite both;
+    }
+    .rt-2 {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: rt-2 10s ease-out 0.5s infinite both;
+    }
+    .rt-3 {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: rt-3 10s ease-out 0.5s infinite both;
+    }
+"""
+    styles = chat_animation_css(0.5, "top left", include_cursor=False, extra_css=extra_css)
+    think_svg = thinking_bubble_svg(44, 102, "left", t)
+
+    p1_lines = cfg["p1"]
+    p2_lines = cfg["p2"]
+
+    body = (
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="20" '
+        f'fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1" />\n'
+        f'  <text x="816" y="38" text-anchor="end" font-family="{MONO_FONT}" font-size="11" '
+        f'fill="{t["muted"]}" opacity="0.78">{esc(cfg["corner_label"])}</text>\n'
+        f'  <g class="q-wrap">\n'
+        f'    <text x="44" y="72" font-family="{SANS_FONT}" font-size="34" font-weight="800" '
+        f'letter-spacing="-0.035em" fill="{t["text"]}">{esc(cfg["question"])}</text>\n'
+        f'    <g clip-path="url(#{clip_q})">\n'
+        f'      <rect class="curtain-1" x="40" y="34" width="520" height="54" fill="{t["surface"]}" />\n'
+        f"    </g>\n"
+        f"  </g>\n"
+        f"{think_svg}\n"
+        f'  <g class="reply">\n'
+        f'    <rect x="44" y="102" width="772" height="172" rx="16" '
+        f'fill="{t["panel"]}" stroke="{t["panel_border"]}" stroke-width="1" />\n'
+        f'    <rect x="56" y="118" width="4" height="140" rx="2" fill="{t["accent"]}" />\n'
+        f'    <text class="rt-1" x="76" y="132" font-family="{SANS_FONT}" font-size="13" '
+        f'font-weight="600" fill="{t["status_green"]}">{esc(cfg["tagline"])}</text>\n'
+        f'    <text class="rt-2" x="76" y="157" font-family="{SANS_FONT}" font-size="13.2" '
+        f'font-weight="400" fill="{t["text"]}">\n'
+        f'      <tspan x="76" dy="0">{esc(p1_lines[0])}</tspan>\n'
+        f'      <tspan x="76" dy="19.5">{esc(p1_lines[1])}</tspan>\n'
+        f'      <tspan x="76" dy="19.5">{esc(p1_lines[2])}</tspan>\n'
+        f"    </text>\n"
+        f'    <text class="rt-3" x="76" y="220" font-family="{SANS_FONT}" font-size="13.2" '
+        f'font-weight="400" fill="{t["body_p2"]}">\n'
+        f'      <tspan x="76" dy="0">{esc(p2_lines[0])}</tspan>\n'
+        f'      <tspan x="76" dy="19.5">{esc(p2_lines[1])}</tspan>\n'
+        f'      <tspan x="76" dy="19.5">{esc(p2_lines[2])}</tspan>\n'
+        f"    </text>\n"
+        f"  </g>"
+    )
+    return svg_wrap(
+        w,
+        h,
+        "About Nibir Deka",
+        "Tell me about yourself. Bio card for Nibir Deka, third-year CSE at NIT Silchar, CGPA 8.98, LeetCode Knight 2006.",
         styles,
         defs,
         body,
@@ -399,8 +645,9 @@ def render_flagship(
     profile: dict[str, Any],
     stats: dict[str, Any],
     t: dict[str, str],
+    theme_name: str,
 ) -> str:
-    """Flagship card (860x232) - no macOS dots or header bar."""
+    """Flagship card (860x232) - no dots/bar, delay 1.0s, stray dots removed from answered bubble."""
     w, h = 860, 232
     cfg = profile["flagship"]
     repo_key = cfg["repo_key"]
@@ -409,43 +656,49 @@ def render_flagship(
     updated_label = format_month_day(pushed)
     bubble_sub = f'Updated {updated_label} · {cfg["bubble_sub_suffix"]}'
 
-    styles = """    @keyframes dot-pulse {
-      0%, 100% { opacity: 0.48; }
-      45% { opacity: 1; }
-    }
-    @keyframes bubble-in {
-      0% { opacity: 0.92; transform: translateY(4px); }
-      20%, 100% { opacity: 1; transform: translateY(0); }
-    }
-    .bubble { animation: bubble-in 4.6s ease-out 1 both; }
-    .d1 { animation: dot-pulse 1.5s ease-in-out 0s infinite; }
-    .d2 { animation: dot-pulse 1.5s ease-in-out 0.22s infinite; }
-    .d3 { animation: dot-pulse 1.5s ease-in-out 0.44s infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .bubble, .d1, .d2, .d3 { animation: none; opacity: 1; transform: none; }
-    }"""
+    clip_c1 = f"flag-c1-{theme_name}"
+    clip_c2 = f"flag-c2-{theme_name}"
+    defs = (
+        f'    <clipPath id="{clip_c1}">\n'
+        f'      <rect x="34" y="42" width="420" height="58" />\n'
+        f"    </clipPath>\n"
+        f'    <clipPath id="{clip_c2}">\n'
+        f'      <rect x="34" y="96" width="380" height="58" />\n'
+        f"    </clipPath>"
+    )
+
+    styles = chat_animation_css(1.0, "bottom right", include_cursor=False)
+    think_svg = thinking_bubble_svg(740, 150, "right", t)
 
     body = (
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="20" '
         f'fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1" />\n'
         f'  <text x="824" y="38" text-anchor="end" font-family="{MONO_FONT}" font-size="11" '
         f'fill="{t["muted"]}" opacity="0.78">{esc(cfg["corner_label"])}</text>\n'
-        f'  <text x="38" y="88" font-family="{SANS_FONT}" font-size="46" font-weight="800" '
+        f'  <g class="q-wrap">\n'
+        f'    <text x="38" y="88" font-family="{SANS_FONT}" font-size="46" font-weight="800" '
         f'letter-spacing="-0.04em" fill="{t["text"]}">{esc(cfg["heading_line_1"])}</text>\n'
-        f'  <text x="38" y="138" font-family="{SANS_FONT}" font-size="46" font-weight="800" '
+        f'    <g clip-path="url(#{clip_c1})">\n'
+        f'      <rect class="curtain-1" x="34" y="42" width="420" height="58" fill="{t["surface"]}" />\n'
+        f"    </g>\n"
+        f'    <text x="38" y="138" font-family="{SANS_FONT}" font-size="46" font-weight="800" '
         f'letter-spacing="-0.04em" fill="{t["text"]}">{esc(cfg["heading_line_2"])}</text>\n'
-        f'  <text x="38" y="178" font-family="{SANS_FONT}" font-size="14" font-weight="500" '
+        f'    <g clip-path="url(#{clip_c2})">\n'
+        f'      <rect class="curtain-2" x="34" y="96" width="380" height="58" fill="{t["surface"]}" />\n'
+        f"    </g>\n"
+        f"  </g>\n"
+        f'  <text class="q-sub" x="38" y="178" font-family="{SANS_FONT}" font-size="14" font-weight="500" '
         f'fill="{t["muted"]}">{esc(cfg["subline"])}</text>\n'
-        f'  <g class="bubble">\n'
+        f"{think_svg}\n"
+        f'  <g class="reply">\n'
         f'    <rect x="466" y="128" width="358" height="66" rx="18" fill="{t["accent"]}" />\n'
         f'    <path d="M808 188 L824 194 L818 175 Z" fill="{t["accent"]}" />\n'
-        f'    <text x="490" y="157" font-family="{SANS_FONT}" font-size="18" font-weight="700" '
+        f'    <g class="reply-txt">\n'
+        f'      <text x="490" y="157" font-family="{SANS_FONT}" font-size="18" font-weight="700" '
         f'fill="#ffffff">{esc(cfg["bubble_title"])}</text>\n'
-        f'    <circle class="d1" cx="778" cy="152" r="3.4" fill="#ffffff" />\n'
-        f'    <circle class="d2" cx="791" cy="152" r="3.4" fill="#ffffff" />\n'
-        f'    <circle class="d3" cx="804" cy="152" r="3.4" fill="#ffffff" />\n'
-        f'    <text x="490" y="179" font-family="{MONO_FONT}" font-size="10.8" '
+        f'      <text x="490" y="179" font-family="{MONO_FONT}" font-size="10.8" '
         f'fill="{t["bubble_sub"]}">{esc(bubble_sub)}</text>\n'
+        f"    </g>\n"
         f"  </g>"
     )
     return svg_wrap(
@@ -454,63 +707,64 @@ def render_flagship(
         "Flagship Project: Rail Yatra",
         f"Rail Yatra flagship card updated {updated_label}. Conversational train booking and 8-tool MCP server.",
         styles,
-        "",
+        defs,
         body,
     )
 
 
-def render_pair_card(item: dict[str, Any], t: dict[str, str]) -> str:
-    """Side-by-side project tile (420x220) - no macOS dots or header bar."""
+def render_pair_card(
+    item: dict[str, Any],
+    t: dict[str, str],
+    theme_name: str,
+    delay_s: float,
+) -> str:
+    """Side-by-side project tile (420x220) - no dots/bar, clean 3-step chat animation."""
     w, h = 420, 220
+    cid = item["file"]
+    clip_c1 = f"{cid}-c1-{theme_name}"
+    clip_c2 = f"{cid}-c2-{theme_name}"
+    defs = (
+        f'    <clipPath id="{clip_c1}">\n'
+        f'      <rect x="24" y="28" width="260" height="50" />\n'
+        f"    </clipPath>\n"
+        f'    <clipPath id="{clip_c2}">\n'
+        f'      <rect x="24" y="72" width="260" height="48" />\n'
+        f"    </clipPath>"
+    )
 
-    styles = """    @keyframes dot-pulse {
-      0%, 100% { opacity: 0.48; }
-      45% { opacity: 1; }
-    }
-    @keyframes bubble-in {
-      0% { opacity: 0.92; transform: translateY(4px); }
-      22%, 100% { opacity: 1; transform: translateY(0); }
-    }
-    .bubble { animation: bubble-in 5s ease-out 1 both; }
-    .d1 { animation: dot-pulse 1.6s ease-in-out 0s infinite; }
-    .d2 { animation: dot-pulse 1.6s ease-in-out 0.24s infinite; }
-    .d3 { animation: dot-pulse 1.6s ease-in-out 0.48s infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .bubble, .d1, .d2, .d3 { animation: none; opacity: 1; transform: none; }
-    }"""
-
-    if item.get("show_dots"):
-        typing_pill = (
-            f'  <rect x="108" y="162" width="58" height="30" rx="15" '
-            f'fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2" />\n'
-            f'  <circle class="d1" cx="124" cy="177" r="3.2" fill="{t["accent"]}" />\n'
-            f'  <circle class="d2" cx="137" cy="177" r="3.2" fill="{t["accent"]}" />\n'
-            f'  <circle class="d3" cx="150" cy="177" r="3.2" fill="{t["accent"]}" />'
-        )
-        bx, bw = 178, 214
-    else:
-        typing_pill = ""
-        bx, bw = 176, 216
+    styles = chat_animation_css(delay_s, "bottom right", include_cursor=False)
+    think_svg = thinking_bubble_svg(308, 158, "right", t)
+    bx, bw = 176, 216
 
     body = (
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="20" '
         f'fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1" />\n'
         f'  <text x="392" y="34" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" '
         f'fill="{t["muted"]}" opacity="0.78">{esc(item["corner_label"])}</text>\n'
-        f'  <text x="28" y="66" font-family="{SANS_FONT}" font-size="38" font-weight="800" '
+        f'  <g class="q-wrap">\n'
+        f'    <text x="28" y="66" font-family="{SANS_FONT}" font-size="38" font-weight="800" '
         f'letter-spacing="-0.04em" fill="{t["text"]}">{esc(item["heading_line_1"])}</text>\n'
-        f'  <text x="28" y="106" font-family="{SANS_FONT}" font-size="38" font-weight="800" '
+        f'    <g clip-path="url(#{clip_c1})">\n'
+        f'      <rect class="curtain-1" x="24" y="28" width="260" height="50" fill="{t["surface"]}" />\n'
+        f"    </g>\n"
+        f'    <text x="28" y="106" font-family="{SANS_FONT}" font-size="38" font-weight="800" '
         f'letter-spacing="-0.04em" fill="{t["text"]}">{esc(item["heading_line_2"])}</text>\n'
-        f'  <text x="28" y="131" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" '
+        f'    <g clip-path="url(#{clip_c2})">\n'
+        f'      <rect class="curtain-2" x="24" y="72" width="260" height="48" fill="{t["surface"]}" />\n'
+        f"    </g>\n"
+        f"  </g>\n"
+        f'  <text class="q-sub" x="28" y="131" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" '
         f'fill="{t["muted"]}">{esc(item["subline"])}</text>\n'
-        f"{typing_pill}\n"
-        f'  <g class="bubble">\n'
+        f"{think_svg}\n"
+        f'  <g class="reply">\n'
         f'    <rect x="{bx}" y="148" width="{bw}" height="54" rx="16" fill="{t["accent"]}" />\n'
         f'    <path d="M{bx + bw - 16} 196 L{bx + bw} 202 L{bx + bw - 6} 184 Z" fill="{t["accent"]}" />\n'
-        f'    <text x="{bx + 18}" y="172" font-family="{SANS_FONT}" font-size="16" font-weight="700" '
+        f'    <g class="reply-txt">\n'
+        f'      <text x="{bx + 18}" y="172" font-family="{SANS_FONT}" font-size="16" font-weight="700" '
         f'fill="#ffffff">{esc(item["bubble_title"])}</text>\n'
-        f'    <text x="{bx + 18}" y="191" font-family="{MONO_FONT}" font-size="11" '
+        f'      <text x="{bx + 18}" y="191" font-family="{MONO_FONT}" font-size="11" '
         f'fill="{t["bubble_sub"]}">{esc(item["bubble_sub"])}</text>\n'
+        f"    </g>\n"
         f"  </g>"
     )
     return svg_wrap(
@@ -519,7 +773,7 @@ def render_pair_card(item: dict[str, Any], t: dict[str, str]) -> str:
         f'Project Card: {item["bubble_title"]}',
         f'{item["bubble_title"]}: {item["subline"]} ({item["bubble_sub"]}).',
         styles,
-        "",
+        defs,
         body,
     )
 
@@ -547,7 +801,7 @@ def render_skills(
     t: dict[str, str],
     theme_name: str,
 ) -> str:
-    """Skills card (860x316) - no macOS dots or header bar."""
+    """Skills card (860x316) - calm animated horizontal bars."""
     w, h = 860, 316
     cfg = profile["skills"]
     rows = compute_skill_percentages(profile, stats)
@@ -617,12 +871,91 @@ def render_skills(
     )
 
 
+def render_stack(profile: dict[str, Any], t: dict[str, str]) -> str:
+    """Tech Stack card (860x342) - no dots/bar, editable pill rows from config/profile.json."""
+    w = 860
+    groups = profile.get("tech_stack", [])
+    y_start = 104
+    row_gap = 38
+    h = max(320, y_start + len(groups) * row_gap + 10)
+
+    styles = """    @keyframes stack-row {
+      0% { opacity: 0.88; transform: translateX(-4px); }
+      14%, 92% { opacity: 1; transform: translateX(0px); }
+      100% { opacity: 0.88; transform: translateX(-4px); }
+    }
+    .sr {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: stack-row 9s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+    }
+    .sr0 { animation-delay: 0s; }
+    .sr1 { animation-delay: 0.12s; }
+    .sr2 { animation-delay: 0.24s; }
+    .sr3 { animation-delay: 0.36s; }
+    .sr4 { animation-delay: 0.48s; }
+    .sr5 { animation-delay: 0.60s; }
+    @media (prefers-reduced-motion: reduce) {
+      .sr { animation: none; opacity: 1; transform: none; }
+    }"""
+
+    rows_svg: list[str] = []
+    for idx, entry in enumerate(groups):
+        yc = y_start + idx * row_gap
+        group_name = entry["group"]
+        is_ai = group_name.lower().startswith("ai")
+        chip_fill = t["accent_tint"] if is_ai else t["panel"]
+        chip_stroke = t["accent"] if is_ai else t["panel_border"]
+        chip_text = t["accent_soft"] if is_ai else t["text"]
+
+        cx = 160
+        chips: list[str] = []
+        for item in entry.get("items", []):
+            cw = max(36, round(len(item) * 6.5 + 18))
+            chips.append(
+                f'    <rect x="{cx}" y="{yc - 13}" width="{cw}" height="26" rx="13" '
+                f'fill="{chip_fill}" stroke="{chip_stroke}" stroke-width="1" />\n'
+                f'    <text x="{cx + cw / 2:.1f}" y="{yc + 4}" text-anchor="middle" '
+                f'font-family="{MONO_FONT}" font-size="10.8" font-weight="600" '
+                f'fill="{chip_text}">{esc(item)}</text>'
+            )
+            cx += cw + 7
+
+        delay_cls = f"sr{idx}" if idx < 6 else "sr5"
+        rows_svg.append(
+            f'  <g class="sr {delay_cls}">\n'
+            f'    <text x="38" y="{yc + 4}" font-family="{SANS_FONT}" font-size="12" '
+            f'font-weight="700" fill="{t["muted"]}">{esc(group_name)}</text>\n'
+            + "\n".join(chips)
+            + "\n  </g>"
+        )
+
+    body = (
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="20" '
+        f'fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1" />\n'
+        f'  <text x="824" y="38" text-anchor="end" font-family="{MONO_FONT}" font-size="11" '
+        f'fill="{t["muted"]}" opacity="0.78">05 / stack</text>\n'
+        f'  <text x="38" y="64" font-family="{SANS_FONT}" font-size="30" font-weight="800" '
+        f'letter-spacing="-0.035em" fill="{t["text"]}">What&apos;s in your toolkit?</text>\n'
+        + "\n".join(rows_svg)
+    )
+    return svg_wrap(
+        w,
+        h,
+        "Tech Stack",
+        "Grouped technology stack across Languages, Frontend, Backend, AI and Agents, Data and ORMs, and Queues and Cloud.",
+        styles,
+        "",
+        body,
+    )
+
+
 def render_activity(
     profile: dict[str, Any],
     stats: dict[str, Any],
     t: dict[str, str],
 ) -> str:
-    """Activity sparkline card (860x244) - no macOS dots or header bar."""
+    """Activity sparkline card (860x244) - calm animated sparkline bars."""
     w, h = 860, 244
     cfg = profile["activity"]
     is_seed = bool(stats.get("is_seed_snapshot", True))
@@ -710,7 +1043,7 @@ def render_activity(
 
 
 def render_cta(profile: dict[str, Any], t: dict[str, str]) -> str:
-    """Closing inverted blue CTA card (860x192) - no macOS dots or header bar."""
+    """Closing inverted blue CTA card (860x192) - gently pulsing white typing bubble."""
     w, h = 860, 192
     cfg = profile["cta"]
 
@@ -718,6 +1051,7 @@ def render_cta(profile: dict[str, Any], t: dict[str, str]) -> str:
       0%, 100% { opacity: 0.48; transform: translateY(0); }
       40% { opacity: 1; transform: translateY(-2.5px); }
     }
+    .cd1, .cd2, .cd3 { transform-box: fill-box; transform-origin: center; }
     .cd1 { animation: cta-dot 1.5s ease-in-out 0s infinite; }
     .cd2 { animation: cta-dot 1.5s ease-in-out 0.2s infinite; }
     .cd3 { animation: cta-dot 1.5s ease-in-out 0.4s infinite; }
@@ -828,13 +1162,17 @@ def build_readme(profile: dict[str, Any], stats: dict[str, Any]) -> str:
         twiggy_deep_note = f' · [Live]({profile["external_links"]["twiggy_live"]})'
 
     lines = [
-        f'<p align="center"><a href="{esc(website_url)}">{picture_tag("01-hero", "So, what do you do? Nibir Deka, AI Systems and Backend", 860)}</a></p>',
+        f'<p align="center"><a href="{esc(website_url)}">{picture_tag("01-hero", "So, what do you do? Nibir Deka, Full-Stack, Backend and AI", 860)}</a></p>',
+        "",
+        f'<p align="center"><a href="{esc(website_url)}">{picture_tag("01b-about", "Tell me about yourself: Nibir Deka bio card", 860)}</a></p>',
         "",
         f'<p align="center"><a href="{esc(rail_url)}">{picture_tag("02-flagship", "Show me your best work: Rail Yatra", 860)}</a><br /><sub>Rail Yatra · <a href="{esc(rail_url)}">Code</a> · <a href="{esc(arch_url)}">Architecture post</a></sub></p>',
         "",
         f'<p align="center">{pair_line}</p>',
         "",
         f'<p align="center">{picture_tag("04-skills", "Have you really used all these? Language proof bars", 860)}</p>',
+        "",
+        f'<p align="center">{picture_tag("04b-stack", "Tech stack: languages, frontend, backend, AI agents, data, queues and cloud", 860)}</p>',
         "",
         f'<p align="center">{picture_tag("05-activity", str(stats["active_days"]) + " active days in the last year", 860)}</p>',
         "",
@@ -867,7 +1205,7 @@ def build_readme(profile: dict[str, Any], stats: dict[str, Any]) -> str:
         "- **Moderator / Web Moderator**, Coding Club and GDGC NIT Silchar (since Aug 2025).",
         "",
         "**Competitive Programming &amp; Recognition**",
-        "- **LeetCode Knight**: rating 1966, 1,000+ DSA problems solved, ranked 694 / 37,940 in Weekly Contest 508 (C++ focus on DP, graphs, bitwise, combinatorics).",
+        "- **LeetCode Knight**: rating 2006, 1,000+ DSA problems solved, ranked 694 / 37,940 in Weekly Contest 508 (C++ focus on DP, graphs, bitwise, combinatorics).",
         "- **Hackathons**: Upskill India Hackathon National Finalist (IIT Bombay, Sep 2026); 1st place CSS HACKS and UI/UX Hackathon (NIT Silchar, Apr 2025).",
         "",
         "**Rules, Learning &amp; Off the Clock**",
@@ -896,8 +1234,8 @@ def build_preview_html(profile: dict[str, Any], stats: dict[str, Any]) -> str:
     mockmate_live = profile["external_links"]["mockmate_live"]
     authflow_npm = profile["external_links"]["authflow_npm"]
 
-    def img_el(name: str, alt: str, extra: str = "") -> str:
-        return f'<img data-base="{name}" src="assets/{name}.svg" alt="{esc(alt)}"{extra} />'
+    def img_el(name: str, alt: str) -> str:
+        return f'<img data-base="{name}" src="assets/{name}.svg" alt="{esc(alt)}" />'
 
     pills_html = "\n".join(
         f'<a href="{esc(item["url"])}" target="_blank" rel="noreferrer">'
@@ -957,7 +1295,7 @@ def build_preview_html(profile: dict[str, Any], stats: dict[str, Any]) -> str:
       color: var(--muted);
     }}
     .topbar-left strong {{ color: var(--text); }}
-    .topbar-actions {{ display: flex; gap: 8px; }}
+    .topbar-actions {{ display: flex; gap: 8px; flex-wrap: wrap; }}
     button.btn {{
       appearance: none;
       border: 1px solid var(--border);
@@ -1035,6 +1373,7 @@ def build_preview_html(profile: dict[str, Any], stats: dict[str, Any]) -> str:
   <header class="topbar">
     <div class="topbar-left"><strong>Nibirdeka7/Nibirdeka7</strong> · minimalist preview · {stats["total_contributions"]} contribs / {stats["active_days"]} days</div>
     <div class="topbar-actions">
+      <button class="btn" id="replay-anims" type="button">Replay Animations</button>
       <button class="btn" id="toggle-details" type="button">Toggle Deep Dive</button>
       <button class="btn" id="toggle-theme" type="button">Switch to Light</button>
     </div>
@@ -1043,6 +1382,7 @@ def build_preview_html(profile: dict[str, Any], stats: dict[str, Any]) -> str:
   <main>
     <div class="flow">
       <a href="{esc(website_url)}" target="_blank" rel="noreferrer">{img_el("01-hero", "So, what do you do?")}</a>
+      <a href="{esc(website_url)}" target="_blank" rel="noreferrer">{img_el("01b-about", "Tell me about yourself")}</a>
       <a href="{esc(rail_url)}" target="_blank" rel="noreferrer">{img_el("02-flagship", "Rail Yatra flagship card")}</a>
       <div class="subrow">Rail Yatra · <a href="{esc(rail_url)}" target="_blank" rel="noreferrer">Code</a> · <a href="{esc(arch_url)}" target="_blank" rel="noreferrer">Architecture post</a></div>
       <div class="pair">
@@ -1050,6 +1390,7 @@ def build_preview_html(profile: dict[str, Any], stats: dict[str, Any]) -> str:
         <a href="{esc(twiggy_url)}" target="_blank" rel="noreferrer">{img_el("03b-twiggy", "Twiggy Genie")}</a>
       </div>
       {img_el("04-skills", "Language proof bars")}
+      {img_el("04b-stack", "Tech stack")}
       {img_el("05-activity", "Contribution sparkline")}
       <a href="{esc(contact_href)}" target="_blank" rel="noreferrer">{img_el("06-cta", "When can we talk?")}</a>
       <div class="pills">{pills_html}</div>
@@ -1080,7 +1421,7 @@ def build_preview_html(profile: dict[str, Any], stats: dict[str, Any]) -> str:
       </ul>
       <p>Competitive Programming &amp; Recognition</p>
       <ul>
-        <li><strong>LeetCode Knight</strong>: rating 1966, 1,000+ DSA problems solved, ranked 694 / 37,940 in Weekly Contest 508.</li>
+        <li><strong>LeetCode Knight</strong>: rating 2006, 1,000+ DSA problems solved, ranked 694 / 37,940 in Weekly Contest 508.</li>
         <li><strong>Hackathons</strong>: Upskill India Hackathon National Finalist (IIT Bombay, Sep 2026); 1st place CSS HACKS and UI/UX Hackathon (NIT Silchar, Apr 2025).</li>
       </ul>
       <p>Rules, Learning &amp; Off the Clock</p>
@@ -1096,16 +1437,27 @@ def build_preview_html(profile: dict[str, Any], stats: dict[str, Any]) -> str:
     const root = document.documentElement;
     const themeBtn = document.getElementById("toggle-theme");
     const detailsBtn = document.getElementById("toggle-details");
+    const replayBtn = document.getElementById("replay-anims");
     const deepDive = document.getElementById("deep-dive");
+
+    function refreshImages(cacheBust) {{
+      const isLight = root.getAttribute("data-theme") === "light";
+      const suffix = cacheBust ? `?t=${{cacheBust}}` : "";
+      document.querySelectorAll("img[data-base]").forEach((img) => {{
+        const base = img.getAttribute("data-base");
+        img.src = isLight ? `assets/${{base}}-light.svg${{suffix}}` : `assets/${{base}}.svg${{suffix}}`;
+      }});
+    }}
 
     themeBtn.addEventListener("click", () => {{
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      document.querySelectorAll("img[data-base]").forEach((img) => {{
-        const base = img.getAttribute("data-base");
-        img.src = next === "light" ? `assets/${{base}}-light.svg` : `assets/${{base}}.svg`;
-      }});
+      refreshImages(Date.now());
       themeBtn.textContent = next === "light" ? "Switch to Dark" : "Switch to Light";
+    }});
+
+    replayBtn.addEventListener("click", () => {{
+      refreshImages(Date.now());
     }});
 
     detailsBtn.addEventListener("click", () => {{
@@ -1136,10 +1488,17 @@ def main() -> int:
 
     for theme_name, theme in THEMES.items():
         write_svg("01-hero", theme_name, render_hero(profile, theme, avatar_uri, theme_name))
-        write_svg("02-flagship", theme_name, render_flagship(profile, stats, theme))
-        for pair_item in profile["project_pair"]:
-            write_svg(pair_item["file"], theme_name, render_pair_card(pair_item, theme))
+        write_svg("01b-about", theme_name, render_about(profile, theme, theme_name))
+        write_svg("02-flagship", theme_name, render_flagship(profile, stats, theme, theme_name))
+        pair_delays = [1.5, 2.0]
+        for idx, pair_item in enumerate(profile["project_pair"]):
+            write_svg(
+                pair_item["file"],
+                theme_name,
+                render_pair_card(pair_item, theme, theme_name, pair_delays[idx]),
+            )
         write_svg("04-skills", theme_name, render_skills(profile, stats, theme, theme_name))
+        write_svg("04b-stack", theme_name, render_stack(profile, theme))
         write_svg("05-activity", theme_name, render_activity(profile, stats, theme))
         write_svg("06-cta", theme_name, render_cta(profile, theme))
         for link in profile["footer_links"]:
@@ -1148,7 +1507,7 @@ def main() -> int:
     README_PATH.write_text(build_readme(profile, stats), encoding="utf-8", newline="\n")
     PREVIEW_PATH.write_text(build_preview_html(profile, stats), encoding="utf-8", newline="\n")
 
-    total_svgs = 14 + 2 * len(profile["footer_links"])
+    total_svgs = 18 + 2 * len(profile["footer_links"])
     mode = "embedded avatar" if avatar_uri else "ND monogram fallback"
     src = "seed snapshot" if stats.get("is_seed_snapshot") else "live GitHub API"
     print(f"Generated {total_svgs} SVGs, README.md, and preview.html ({mode}; stats: {src}).")

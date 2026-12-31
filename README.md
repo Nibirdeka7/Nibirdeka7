@@ -1,4 +1,6 @@
-<p align="center"><a href="https://www.nibirdeka.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/01-hero.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/01-hero-light.svg" /><img alt="So, what do you do? Nibir Deka, AI Systems and Backend" src="assets/01-hero.svg" width="860" /></picture></a></p>
+<p align="center"><a href="https://www.nibirdeka.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/01-hero.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/01-hero-light.svg" /><img alt="So, what do you do? Nibir Deka, Full-Stack, Backend and AI" src="assets/01-hero.svg" width="860" /></picture></a></p>
+
+<p align="center"><a href="https://www.nibirdeka.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/01b-about.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/01b-about-light.svg" /><img alt="Tell me about yourself: Nibir Deka bio card" src="assets/01b-about.svg" width="860" /></picture></a></p>
 
 <p align="center"><a href="https://github.com/Nibirdeka7/RailYatra"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/02-flagship.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/02-flagship-light.svg" /><img alt="Show me your best work: Rail Yatra" src="assets/02-flagship.svg" width="860" /></picture></a><br /><sub>Rail Yatra · <a href="https://github.com/Nibirdeka7/RailYatra">Code</a> · <a href="https://nibirdeka.in/blog/rail-yatra-architecture">Architecture post</a></sub></p>
 
@@ -6,7 +8,9 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/04-skills.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/04-skills-light.svg" /><img alt="Have you really used all these? Language proof bars" src="assets/04-skills.svg" width="860" /></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/05-activity.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/05-activity-light.svg" /><img alt="119 active days in the last year" src="assets/05-activity.svg" width="860" /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/04b-stack.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/04b-stack-light.svg" /><img alt="Tech stack: languages, frontend, backend, AI agents, data, queues and cloud" src="assets/04b-stack.svg" width="860" /></picture></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/05-activity.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/05-activity-light.svg" /><img alt="115 active days in the last year" src="assets/05-activity.svg" width="860" /></picture></p>
 
 <p align="center"><a href="https://linkedin.com/in/nibirdeka"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/06-cta.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/06-cta-light.svg" /><img alt="When can we talk? Open for 2027 internships" src="assets/06-cta.svg" width="860" /></picture></a></p>
 
@@ -37,7 +41,7 @@
 - **Moderator / Web Moderator**, Coding Club and GDGC NIT Silchar (since Aug 2025).
 
 **Competitive Programming &amp; Recognition**
-- **LeetCode Knight**: rating 1966, 1,000+ DSA problems solved, ranked 694 / 37,940 in Weekly Contest 508 (C++ focus on DP, graphs, bitwise, combinatorics).
+- **LeetCode Knight**: rating 2006, 1,000+ DSA problems solved, ranked 694 / 37,940 in Weekly Contest 508 (C++ focus on DP, graphs, bitwise, combinatorics).
 - **Hackathons**: Upskill India Hackathon National Finalist (IIT Bombay, Sep 2026); 1st place CSS HACKS and UI/UX Hackathon (NIT Silchar, Apr 2025).
 
 **Rules, Learning &amp; Off the Clock**
@@ -46,70 +50,3 @@
 - **Artist.tsx**: hand-painting (including a coding and GitHub design painted onto a T-shirt), drawing, online harmoniums and keyboards, and badminton.
 
 </details>
-<<<<<<< HEAD
-
-<details>
-<summary><strong>Q8. Where do your competitive programming stats stand?</strong></summary>
-<br />
-
-- **LeetCode Knight**: rating 1966, 1,000+ DSA problems solved, ranked 694 / 37,940 in Weekly Contest 508.
-- **Problem focus**: C++ solutions across dynamic programming, graphs, bitwise math, and combinatorics.
-- **Hackathons**: Upskill India Hackathon National Finalist (IIT Bombay, Sep 2026); 1st place at CSS HACKS and UI/UX Hackathon (NIT Silchar, Apr 2025).
-
-</details>
-
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/05-skills-bars.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/05-skills-bars-light.svg" /><img alt="Have you really used all these? Language proof bars" src="assets/05-skills-bars.svg" width="860" /></picture>
-
-<sub>Python in Saar and Twiggy · TypeScript in Rail Yatra and Klip · JavaScript in Scaling-Train · C++ in 1,000+ DSA problems</sub>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/06-activity.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/06-activity-light.svg" /><img alt="115 active days and 460 contributions in the last year" src="assets/06-activity.svg" width="860" /></picture>
-
-</div>
-
-#### Round 4: Quick Quiz and Off the Clock
-
-<details>
-<summary><strong>Try guessing: what are my 3 default engineering rules? (click to reveal)</strong></summary>
-<br />
-
-1. Put rules in code, not just prompts.
-2. Queue expensive calls early.
-3. Write plainly.
-
-</details>
-
-<details>
-<summary><strong>Learning.tsx · What am I digging into right now?</strong></summary>
-<br />
-
-Transformer internals (KV cache, GQA, RoPE, SFT loss masking, 4-bit QLoRA on Colab), C/C++ non-blocking event-loop servers using `poll`/`epoll` (inspired by Build Your Own Redis), vectorless tree retrieval (PageIndex), and open-source prep for GSoC 2027. Weekly notes live on `nibirdeka.in`.
-
-</details>
-
-<details>
-<summary><strong>Artist.tsx · What do I do when I close VS Code?</strong></summary>
-<br />
-
-Hand-painting (including a coding and GitHub design painted onto a T-shirt), drawing, playing melodies on online harmoniums and keyboards, and badminton.
-
-</details>
-
-<div align="center">
-
-<a href="https://linkedin.com/in/nibirdeka"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/07-cta.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/07-cta-light.svg" /><img alt="When can we talk? Open for 2027 Summer internships" src="assets/07-cta.svg" width="860" /></picture></a>
-
-</div>
-
-```bash
-$ open nibirdeka.in  # interactive VS Code portfolio, terminal (Ctrl + `), Blog.md & Artist.tsx
-```
-
-<div align="center">
-
-[Website](https://www.nibirdeka.in) · [Blog](https://nibirdeka.in/blog/rail-yatra-architecture) · [LinkedIn](https://linkedin.com/in/nibirdeka) · [LeetCode](https://leetcode.com/u/NibirDeka7/) · [Codeforces](https://codeforces.com/profile/NibirDeka) · [CodeChef](https://www.codechef.com/users/nibir_07)
-
-</div>
-=======
->>>>>>> 87529fd (refactor: minimalist borderless visual flow)

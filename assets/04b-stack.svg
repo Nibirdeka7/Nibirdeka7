@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="342" viewBox="0 0 860 342" role="img">
+  <title>Tech Stack</title>
+  <desc>Grouped technology stack across Languages, Frontend, Backend, AI and Agents, Data and ORMs, and Queues and Cloud.</desc>
+  <style>
+    @keyframes stack-row {
+      0% { opacity: 0.88; transform: translateX(-4px); }
+      14%, 92% { opacity: 1; transform: translateX(0px); }
+      100% { opacity: 0.88; transform: translateX(-4px); }
+    }
+    .sr {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: stack-row 9s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+    }
+    .sr0 { animation-delay: 0s; }
+    .sr1 { animation-delay: 0.12s; }
+    .sr2 { animation-delay: 0.24s; }
+    .sr3 { animation-delay: 0.36s; }
+    .sr4 { animation-delay: 0.48s; }
+    .sr5 { animation-delay: 0.60s; }
+    @media (prefers-reduced-motion: reduce) {
+      .sr { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="859" height="341" rx="20" fill="#11151d" stroke="#232a3b" stroke-width="1" />
+  <text x="824" y="38" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="11" fill="#8b94a7" opacity="0.78">05 / stack</text>
+  <text x="38" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.035em" fill="#f3f5f8">What&apos;s in your toolkit?</text>
+  <g class="sr sr0">
+    <text x="38" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#8b94a7">Languages</text>
+    <rect x="160" y="91" width="50" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="185.0" y="108" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">C/C++</text>
+    <rect x="217" y="91" width="57" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="245.5" y="108" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Python</text>
+    <rect x="281" y="91" width="83" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="322.5" y="108" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">TypeScript</text>
+    <rect x="371" y="91" width="83" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="412.5" y="108" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">JavaScript</text>
+    <rect x="461" y="91" width="36" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="479.0" y="108" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Go</text>
+    <rect x="504" y="91" width="38" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="523.0" y="108" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">SQL</text>
+    <rect x="549" y="91" width="70" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="584.0" y="108" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">HTML/CSS</text>
+  </g>
+  <g class="sr sr1">
+    <text x="38" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#8b94a7">Frontend</text>
+    <rect x="160" y="129" width="50" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="185.0" y="146" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">React</text>
+    <rect x="217" y="129" width="64" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="249.0" y="146" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Next.js</text>
+    <rect x="288" y="129" width="96" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="336.0" y="146" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">React Native</text>
+    <rect x="391" y="129" width="96" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="439.0" y="146" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Tailwind CSS</text>
+  </g>
+  <g class="sr sr2">
+    <text x="38" y="184" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#8b94a7">Backend</text>
+    <rect x="160" y="167" width="64" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="192.0" y="184" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">FastAPI</text>
+    <rect x="231" y="167" width="64" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="263.0" y="184" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Node.js</text>
+    <rect x="302" y="167" width="64" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="334.0" y="184" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Express</text>
+    <rect x="373" y="167" width="83" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="414.5" y="184" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">WebSockets</text>
+    <rect x="463" y="167" width="44" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="485.0" y="184" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">REST</text>
+  </g>
+  <g class="sr sr3">
+    <text x="38" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#8b94a7">AI &amp; Agents</text>
+    <rect x="160" y="205" width="76" height="26" rx="13" fill="#1a2440" stroke="#4b6bff" stroke-width="1" />
+    <text x="198.0" y="222" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#627dff">LangGraph</text>
+    <rect x="243" y="205" width="76" height="26" rx="13" fill="#1a2440" stroke="#4b6bff" stroke-width="1" />
+    <text x="281.0" y="222" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#627dff">LangChain</text>
+    <rect x="326" y="205" width="38" height="26" rx="13" fill="#1a2440" stroke="#4b6bff" stroke-width="1" />
+    <text x="345.0" y="222" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#627dff">MCP</text>
+    <rect x="371" y="205" width="83" height="26" rx="13" fill="#1a2440" stroke="#4b6bff" stroke-width="1" />
+    <text x="412.5" y="222" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#627dff">Google ADK</text>
+    <rect x="461" y="205" width="83" height="26" rx="13" fill="#1a2440" stroke="#4b6bff" stroke-width="1" />
+    <text x="502.5" y="222" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#627dff">Hybrid RAG</text>
+    <rect x="551" y="205" width="50" height="26" rx="13" fill="#1a2440" stroke="#4b6bff" stroke-width="1" />
+    <text x="576.0" y="222" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#627dff">Evals</text>
+  </g>
+  <g class="sr sr4">
+    <text x="38" y="260" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#8b94a7">Data &amp; ORMs</text>
+    <rect x="160" y="243" width="83" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="201.5" y="260" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">PostgreSQL</text>
+    <rect x="250" y="243" width="64" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="282.0" y="260" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">MongoDB</text>
+    <rect x="321" y="243" width="50" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="346.0" y="260" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Redis</text>
+    <rect x="378" y="243" width="102" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="429.0" y="260" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Elasticsearch</text>
+    <rect x="487" y="243" width="70" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="522.0" y="260" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Supabase</text>
+    <rect x="564" y="243" width="57" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="592.5" y="260" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Convex</text>
+    <rect x="628" y="243" width="57" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="656.5" y="260" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Prisma</text>
+    <rect x="692" y="243" width="64" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="724.0" y="260" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Drizzle</text>
+  </g>
+  <g class="sr sr5">
+    <text x="38" y="298" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#8b94a7">Queues &amp; Cloud</text>
+    <rect x="160" y="281" width="57" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="188.5" y="298" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">BullMQ</text>
+    <rect x="224" y="281" width="50" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="249.0" y="298" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Kafka</text>
+    <rect x="281" y="281" width="70" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="316.0" y="298" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">RabbitMQ</text>
+    <rect x="358" y="281" width="57" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="386.5" y="298" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Docker</text>
+    <rect x="422" y="281" width="38" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="441.0" y="298" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">AWS</text>
+    <rect x="467" y="281" width="38" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="486.0" y="298" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">GCP</text>
+    <rect x="512" y="281" width="102" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="563.0" y="298" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Cloudflare R2</text>
+    <rect x="621" y="281" width="57" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="649.5" y="298" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">FFmpeg</text>
+    <rect x="685" y="281" width="70" height="26" rx="13" fill="#161c2b" stroke="#28334d" stroke-width="1" />
+    <text x="720.0" y="298" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" font-weight="600" fill="#f3f5f8">Razorpay</text>
+  </g>
+</svg>

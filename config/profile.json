@@ -14,9 +14,9 @@
     "tab_right": "interview-mode",
     "heading_line_1": "So, what",
     "heading_line_2": "do you do?",
-    "bubble_title": "AI Systems & Backend",
+    "bubble_title": "Full-Stack, Backend & AI",
     "bubble_sub": "Nibir Deka · 3rd-year CSE, NIT Silchar",
-    "status_left": "main · CGPA 8.98 · Knight 1966 · 1,000+ DSA",
+    "status_left": "main · CGPA 8.98 · Knight 2006 · 1,000+ DSA",
     "status_right": "nibirdeka.in"
   },
   "repos": {
@@ -82,6 +82,21 @@
     "AI_MOCK_INTERVIEW",
     "authflow"
   ],
+  "about": {
+    "corner_label": "00 / about",
+    "question": "Tell me about yourself.",
+    "tagline": "NIT Silchar CSE '28  |  Full-Stack, Backend & AI Engineering  |  LeetCode Knight",
+    "p1": [
+      "I am a third-year Computer Science student at NIT Silchar (CGPA: 8.98) with experience",
+      "building full-stack web apps, backend services, and AI agents. I work with Python, C/C++,",
+      "JavaScript, and TypeScript, and enjoy taking a project from an idea to a finished app."
+    ],
+    "p2": [
+      "I focus on reliable backends, fast APIs, and AI tools that give accurate answers. I also",
+      "practice competitive programming and DSA (LeetCode Knight, 2006 rating, 1,000+ problems",
+      "solved), try out new tech, and learn by building and shipping projects."
+    ]
+  },
   "flagship": {
     "repo_key": "RailYatra",
     "corner_label": "01 / flagship",
@@ -113,7 +128,7 @@
       "subline": "Guarded FastAPI MCP agent.",
       "bubble_title": "Twiggy Genie",
       "bubble_sub": "India AI Open R2",
-      "show_dots": true
+      "show_dots": false
     }
   ],
   "skills": {
@@ -147,6 +162,14 @@
       }
     ]
   },
+  "tech_stack": [
+    { "group": "Languages", "items": ["C/C++", "Python", "TypeScript", "JavaScript", "Go", "SQL", "HTML/CSS"] },
+    { "group": "Frontend", "items": ["React", "Next.js", "React Native", "Tailwind CSS"] },
+    { "group": "Backend", "items": ["FastAPI", "Node.js", "Express", "WebSockets", "REST"] },
+    { "group": "AI & Agents", "items": ["LangGraph", "LangChain", "MCP", "Google ADK", "Hybrid RAG", "Evals"] },
+    { "group": "Data & ORMs", "items": ["PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "Supabase", "Convex", "Prisma", "Drizzle"] },
+    { "group": "Queues & Cloud", "items": ["BullMQ", "Kafka", "RabbitMQ", "Docker", "AWS", "GCP", "Cloudflare R2", "FFmpeg", "Razorpay"] }
+  ],
   "activity": {
     "axis_left": "52 weeks ago",
     "axis_right": "this week"
