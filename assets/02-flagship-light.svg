@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="232" viewBox="0 0 860 232" role="img">
   <title>Flagship Project: Rail Yatra</title>
-  <desc>Rail Yatra flagship card updated Dec 30. Conversational train booking and 8-tool MCP server.</desc>
+  <desc>Rail Yatra flagship card updated Jan 1. Conversational train booking and 8-tool MCP server.</desc>
   <style>
     @keyframes q-cycle {
       0%, 88% { opacity: 1; }
@@ -135,7 +135,7 @@
     <path d="M808 188 L824 194 L818 175 Z" fill="#3b5bff" />
     <g class="reply-txt">
       <text x="490" y="157" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Rail Yatra</text>
-      <text x="490" y="179" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" fill="#eef2ff">Updated Dec 30 · LangGraph · Bedrock · Postgres</text>
+      <text x="490" y="179" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="10.8" fill="#eef2ff">Updated Jan 1 · LangGraph · Bedrock · Postgres</text>
     </g>
   </g>
 </svg>
